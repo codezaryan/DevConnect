@@ -1,58 +1,83 @@
-import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { login } from '../../services/api';
 
 function Login() {
   const navigate = useNavigate();
-  // Initialize with empty strings to avoid "controlled/uncontrolled" warnings
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+  });
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    console.log("Form Submitted:", { email, password });
+    setError('');
+    try {
+      await login(formData.email, formData.password);
+      navigate('/home');
+    } catch (err) {
+      setError(err.response?.data || 'Login failed');
+    }
   };
 
   return (
-    <>
-      <form onSubmit={handleSubmit} className="flex flex-col items-center justify-center h-screen">
-        <div className="flex flex-col gap-4 w-2xl p-6 shadow-xl rounded-xl border">
-          <h2 className="text-4xl font-extrabold  p-2 text-center bg-gradient-to-r from-red-500 to-pink-500 bg-clip-text text-transparent">Login</h2>
-          <label className="flex flex-col gap-2">
-            <span className="font-semibold text-sm">Email Address</span>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter Email"
-              className="border p-2 rounded-md focus:outline-blue-500"
-              required
+    <div className="flex justify-center items-center min-h-screen bg-base-200 py-10">
+      <div className="card w-96 shadow-2xl rounded-3xl p-8 border border-gray-100">
+        <h2 className="text-3xl font-extrabold text-center mb-6 bg-gradient-to-r from-red-500 to-pink-500 bg-clip-text text-transparent">
+          Login
+        </h2>
+
+        {error && (
+          <div className="alert alert-error mb-4 text-sm">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleLogin} className="space-y-4">
+          <label className="flex flex-col gap-1">
+            <span className="text-sm font-bold text-gray-700 ml-1">Email</span>
+            <input 
+              name="email" 
+              type="email" 
+              onChange={handleChange} 
+              placeholder="Enter your email" 
+              className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" 
+              required 
             />
           </label>
 
-          <label className="flex flex-col gap-2">
-            <span className="font-semibold text-sm">Password</span>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter Password"
-              className="border p-2 rounded-md focus:outline-blue-500"
-              required
+          <label className="flex flex-col gap-1">
+            <span className="text-sm font-bold text-gray-700 ml-1">Password</span>
+            <input 
+              name="password" 
+              type="password" 
+              onChange={handleChange} 
+              placeholder="Enter your password" 
+              className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" 
+              required 
             />
           </label>
 
-          <button 
-            type="submit" 
-            className="mt-4 bg-red-500 text-white p-2 rounded-md font-bold hover:bg-red-600 transition-colors"
-          >
+          <button type="submit" className="w-full py-3 mt-4 bg-blue-600 text-white font-bold rounded-xl text-lg hover:bg-blue-700 transition-colors">
             Login
           </button>
-          <button onClick={()=>navigate('/signup')} type="button"> Don't have an account? Sign Up</button>
-        </div>
-      </form>
-    </>
+        </form>
+
+        <button 
+          onClick={() => navigate('/signup')} 
+          className="w-full mt-4 text-gray-500 hover:text-gray-700"
+        >
+          New here? Sign up
+        </button>
+      </div>
+    </div>
   );
 }
 
 export default Login;
+

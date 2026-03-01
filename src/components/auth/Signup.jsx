@@ -1,28 +1,32 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { signup } from "../../services/api";
 
 function Signup() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
-    emailId: "",
+    email: "",
     password: "",
     age: "",
     gender: "male",
-    photoUrl: "",
-    about: "",
-    skills: ""
   });
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSignup = (e) => {
+  const handleSignup = async (e) => {
     e.preventDefault();
-    // In a real app, split skills by comma: formData.skills.split(",")
-    console.log("New Developer Signup:", formData);
+    setError("");
+    try {
+      await signup(formData);
+      navigate("/login");
+    } catch (err) {
+      setError(err.response?.data || "Signup failed");
+    }
   };
 
   return (
@@ -32,6 +36,12 @@ function Signup() {
           Create Account
         </h2>
         <p className="text-center text-gray-500 mb-8 font-medium">Find your coding partner today</p>
+
+        {error && (
+          <div className="alert alert-error mb-4 text-sm">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSignup} className="space-y-5">
           <div className="grid grid-cols-2 gap-4">
@@ -47,7 +57,7 @@ function Signup() {
 
           <label className="flex flex-col gap-1">
             <span className="text-sm font-bold text-gray-700 ml-1">Email ID</span>
-            <input name="emailId" type="email" onChange={handleChange} placeholder="git@master.com" className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" required />
+            <input name="email" type="email" onChange={handleChange} placeholder="git@master.com" className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" required />
           </label>
 
           <label className="flex flex-col gap-1">
@@ -70,25 +80,10 @@ function Signup() {
             </label>
           </div>
 
-          <label className="flex flex-col gap-1">
-            <span className="text-sm font-bold text-gray-700 ml-1">GitHub URL</span>
-            <input name="photoUrl" type="text" onChange={handleChange} placeholder="https://github.com" className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" />
-          </label>
-
-          <label className="flex flex-col gap-1">
-            <span className="text-sm font-bold text-gray-700 ml-1">Tech Stack (comma separated)</span>
-            <input name="skills" type="text" onChange={handleChange} placeholder="JavaScript, Java, AI, System Design, DevOps" className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" />
-          </label>
-
-          <label className="flex flex-col gap-1">
-            <span className="text-sm font-bold text-gray-700 ml-1">Developer Bio</span>
-            <textarea name="about" onChange={handleChange} placeholder="Full-stack dev looking for a bug-free relationship..." className="textarea border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border h-24 resize-none" />
-          </label>
-
-          <button type="submit" className="w-full py-4 mt-4  text-white font-bold rounded-xl text-lg hover:scale-[1.02] transition-transform">
+          <button type="submit" className="w-full py-4 mt-4 bg-blue-600 text-white font-bold rounded-xl text-lg hover:bg-blue-700 transition-colors">
             Sign Up
           </button>
-          <button type="button" onClick={()=>navigate('/login')} className="w-full">Back to Login</button>
+          <button type="button" onClick={() => navigate('/login')} className="w-full">Back to Login</button>
         </form>
       </div>
     </div>
@@ -96,3 +91,4 @@ function Signup() {
 }
 
 export default Signup;
+
