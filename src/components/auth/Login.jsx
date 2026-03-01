@@ -17,7 +17,7 @@ function Login() {
     <>
       <form onSubmit={handleSubmit} className="flex flex-col items-center justify-center h-screen">
         <div className="flex flex-col gap-4 w-2xl p-6 shadow-xl rounded-xl border">
-          <h1 className="p-2 text-center">Login</h1>
+          <h2 className="text-4xl font-extrabold  p-2 text-center bg-gradient-to-r from-red-500 to-pink-500 bg-clip-text text-transparent">Login</h2>
           <label className="flex flex-col gap-2">
             <span className="font-semibold text-sm">Email Address</span>
             <input

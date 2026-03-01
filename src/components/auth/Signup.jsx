@@ -27,7 +27,7 @@ function Signup() {
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-base-200 py-10">
-      <div className="card w-full max-w-lg shadow-2xl rounded-3xl p-8 border border-gray-100">
+      <div className="card w-2xl shadow-2xl rounded-3xl p-8 border border-gray-100">
         <h2 className="text-4xl font-extrabold text-center mb-2 bg-gradient-to-r from-red-500 to-pink-500 bg-clip-text text-transparent">
           Create Account
         </h2>
@@ -62,7 +62,7 @@ function Signup() {
             </label>
             <label className="flex flex-col gap-1">
               <span className="text-sm font-bold text-gray-700 ml-1">Gender</span>
-              <select name="gender" onChange={handleChange} className="select border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border">
+              <select name="gender" onChange={handleChange} className="select border-gray-300 p-3 bg-gray-700 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border">
                 <option value="male">Male</option>
                 <option value="female">Female</option>
                 <option value="other">Other</option>
@@ -71,13 +71,13 @@ function Signup() {
           </div>
 
           <label className="flex flex-col gap-1">
-            <span className="text-sm font-bold text-gray-700 ml-1">Profile Photo URL</span>
+            <span className="text-sm font-bold text-gray-700 ml-1">GitHub URL</span>
             <input name="photoUrl" type="text" onChange={handleChange} placeholder="https://github.com" className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" />
           </label>
 
           <label className="flex flex-col gap-1">
             <span className="text-sm font-bold text-gray-700 ml-1">Tech Stack (comma separated)</span>
-            <input name="skills" type="text" onChange={handleChange} placeholder="React, Node, MongoDB, Kali" className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" />
+            <input name="skills" type="text" onChange={handleChange} placeholder="JavaScript, Java, AI, System Design, DevOps" className="input border-gray-300 p-3 rounded-xl focus:ring-2 focus:ring-pink-400 outline-none border" />
           </label>
 
           <label className="flex flex-col gap-1">

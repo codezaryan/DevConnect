@@ -8,17 +8,13 @@ function App() {
 
   return (
     <>
-    <Routes>
-      <Route path="/" element={<Layout/>}>
-      <Route path="home" element={<Home/>}/>
-      {/* <Route path="feed" element={<Home/>}/>
-      <Route path="about" element={<Home/>}/>
-      <Route path="contact" element={<Home/>}/> */}
-      </Route>
-      <Route path="/login" element={<Login/>}/>
-      <Route path="/signup" element={<Signup/>}/>
-
-    </Routes>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route path="home" element={<Home />} />
+        </Route>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+      </Routes>
     </>
   );
 }

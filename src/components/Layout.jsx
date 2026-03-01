@@ -6,7 +6,7 @@ export default function Layout() {
     return (
         <>
             <Header />
-            <div className="min-h-[88vh]">
+            <div className="min-h-[88vh] max-w-7xl">
             <Outlet />
             </div>
             <Footer />

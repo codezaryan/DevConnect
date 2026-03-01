@@ -8,9 +8,6 @@ export default function Header() {
          <NavLink to={'/'}>DevTinder</NavLink>
       </nav>
       <nav className="space-x-4">
-      {/* <NavLink>DevTinder</NavLink>
-      <NavLink>DevTinder</NavLink>
-      <NavLink>DevTinder</NavLink> */}
       <NavLink to={'/login'}>Login</NavLink>
       </nav>
     </nav>
