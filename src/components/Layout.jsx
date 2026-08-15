@@ -1,18 +1,17 @@
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
 import Header from './common/Header'
-import Footer from './common/Footer'
+import Aside from './common/Aside'
 
-export default function Layout() {
-    const location = useLocation();
-    const isAI = location.pathname === '/ai';
-    
+export default function Layout() {    
     return (
         <div className="min-h-screen flex flex-col">
             <Header />
-            <main className={`flex-1 w-full ${isAI ? '' : 'max-w-7xl mx-auto px-4'}`}>
-                <Outlet />
+            <main className={"flex"}>
+                <Aside/>
+                <div className="flex items-center justify-center w-full">
+                    <Outlet />
+                </div>
             </main>
-            {!isAI && <Footer />}
         </div>
     )
 }
